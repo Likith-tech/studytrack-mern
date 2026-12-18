@@ -255,3 +255,16 @@ Below are the 5 activities where I used Code0, how it helped, what I independent
 - No email verification or password-reset flow.
 - Task list returns all of a user's tasks at once (no pagination) — fine at student scale, would add pagination for large lists.
 - The production client build is not served by the Express server; in deployment the client and API would be hosted separately (set `VITE_API_URL` and `CLIENT_URL` accordingly).
+
+### Code0 Evidence Screenshots
+
+| Activity | Screenshot |
+|---|---|
+| OAuth error on first question | ![OAuth error](code0-evidence/codezero-q1-oauth-error.png) |
+| Settings — OpenRouter connected | ![Settings](code0-evidence/codezero-settings-openrouter.png) |
+| Activity 1 — Login flow | ![Q1](code0-evidence/codezero-q1-login.png) |
+| Activity 2 — Sorting | ![Q2](code0-evidence/codezero-q2-sorting-1.png) |
+| Activity 3 — Stats | ![Q3](code0-evidence/codezero-q3-stats-1.png) |
+| Activity 4 — Dark mode | ![Q4](code0-evidence/codezero-q4-darkmode-1.png) |
+| Activity 5 — Tests | ![Q5](code0-evidence/codezero-q5-tests-1.png) |
+| App running locally | ![Local run](code0-evidence/likith-local-run-tasks.png) |
