@@ -206,44 +206,48 @@ Real screenshots of the running app with demo study tasks (taken 16 Dec 2026).
 
 ## AI Development Experience — Code0
 
-> **TODO (Likith):** This section must be filled in by you after you actually use the **Code0 VS Code extension** while working on this project. Do not write anything here that you did not really do. For each of 3–5 activities, copy the block below and fill it in honestly.
+I used the **CodeZero AI IDE** extension by Frigga Labs (`frigga.code0`) in VS Code while working on this project on 18 December 2026. I opened the `studytrack-mern` repository in VS Code, signed in to CodeZero with my account, and connected OpenRouter.
 
-The assessment required using the Code0 VS Code extension during development. Below are the activities where I used it, how it helped, what I independently verified myself, and the final outcome.
+One problem I faced at the start: my first question failed with the error **"Failed to authenticate: OAuth session expired and could not be refreshed"** because the AI Provider was set to Claude and that login had expired ([screenshot](code0-evidence/codezero-q1-oauth-error.png)). I opened CodeZero Settings, saw OpenRouter was already connected, switched the AI Provider to **OpenRouter (free)**, and after that everything worked ([screenshot](code0-evidence/codezero-settings-openrouter.png)).
 
-### Activity 1 — [short title, e.g. "Understanding the task routes"]
+I also ran the app locally on my laptop (`http://localhost:5173`), registered with my name, and added 3 study tasks to check the dashboard myself ([dashboard](code0-evidence/likith-local-run-dashboard.png), [tasks](code0-evidence/likith-local-run-tasks.png)).
 
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
+Below are the 5 activities where I used Code0, how it helped, what I independently verified myself, and the final outcome.
 
-### Activity 2 — [short title]
+### Activity 1 — Understanding the login flow
 
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
+- **What I asked Code0:** "Explain how login works in this project, from the React login page to the JWT token."
+- **How it helped:** Code0 traced the full flow across files: `Login.jsx` calls `login(email, password)` from `AuthContext`, which sends a POST request to `/auth/login` through the Axios instance. On the server, `authRoutes.js` passes it to `authController.js`, which checks the password with bcrypt and returns a JWT created by `generateToken.js`. The client saves the user object (with the token) in `localStorage` under `studytrack-user`, and the Axios interceptor adds the `Authorization: Bearer <token>` header to every later request. The server auth middleware verifies the token on protected routes.
+- **What I independently verified:** I registered and logged in on my own laptop and confirmed the login stays after a page refresh, which matches the `localStorage` explanation. I also checked the file names Code0 mentioned against the repository, and they matched.
+- **Final outcome:** I can now explain the complete login flow of my project, from the React form to the JWT check on the server. ([screenshot](code0-evidence/codezero-q1-login.png))
 
-### Activity 3 — [short title]
+### Activity 2 — Understanding backend task sorting
 
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
+- **What I asked Code0:** "How does task sorting work in the backend? Which sort fields are allowed?"
+- **How it helped:** Code0 found the sorting code in `taskController.js` and explained that only three sort fields are allowed — `dueDate`, `priority` and `createdAt` — and any other value returns a 400 error. It also explained that priority sorting uses importance rank (low < medium < high), tasks with no due date always go last, and the sorting is done in JavaScript memory, not in MongoDB.
+- **What I independently verified:** I opened `taskController.js` myself and checked the `SORT_FIELDS` list and the 400 validation. The backend tests also cover sorting, and they pass.
+- **Final outcome:** I understood how my sort dropdown options connect to the backend query parameters. ([screenshots](code0-evidence/codezero-q2-sorting-1.png), [part 2](code0-evidence/codezero-q2-sorting-2.png))
 
-### Activity 4 — [short title] *(optional)*
+### Activity 3 — Understanding the stats calculations
 
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
+- **What I asked Code0:** "How are dueToday and completionPercentage calculated in the stats API?"
+- **How it helped:** Code0 explained that `dueToday` counts tasks whose due date falls between the start of today and the start of tomorrow, and only if the task is not done. `completionPercentage` is `round(done / total × 100)`, and it stays 0 when there are no tasks, so there is no divide-by-zero error.
+- **What I independently verified:** On my laptop dashboard, after adding 3 tasks and completing none, the progress bar showed "0 of 3 done (0%)", and my task due that day was highlighted as overdue. That matched Code0's explanation.
+- **Final outcome:** I can explain how every number on my dashboard stats cards is calculated. ([screenshots](code0-evidence/codezero-q3-stats-1.png), [part 2](code0-evidence/codezero-q3-stats-2.png))
 
-### Activity 5 — [short title] *(optional)*
+### Activity 4 — Understanding dark mode
 
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
+- **What I asked Code0:** "How does dark mode work in this app? Where is the theme saved?"
+- **How it helped:** Code0 found that the theme is saved in `localStorage` with the key `studytrack-theme`. The Navbar toggle button changes the theme state, a `useEffect` sets the `data-theme` attribute on the page and saves the choice, and `index.css` uses CSS variables that change values in dark mode.
+- **What I independently verified:** I clicked the Dark button in my locally running app and confirmed the theme changes and stays after refresh, because of the saved `localStorage` value.
+- **Final outcome:** I understood how a small frontend feature like dark mode is implemented with React state, `localStorage` and CSS variables. ([screenshots](code0-evidence/codezero-q4-darkmode-1.png), [part 2](code0-evidence/codezero-q4-darkmode-2.png))
+
+### Activity 5 — Understanding the backend tests
+
+- **What I asked Code0:** "What do the backend tests cover, and how many tests are there?"
+- **How it helped:** Code0 reported **17 tests** in total — 7 in `auth.test.js` and 10 in `tasks.test.js` — and listed what they cover: register/login, duplicate email, invalid input, task CRUD, user data isolation, filters, sorting, subject filter and stats. It also explained the tests use `mongodb-memory-server` and `supertest`, so no real database is needed to run them. One honest observation: while exploring, one of Code0's `find` commands failed with exit code 255, but it recovered by listing the files another way and still gave the correct answer.
+- **What I independently verified:** The test suite was run and all **17 tests pass**. The coverage list Code0 gave matches the test files in the repository.
+- **Final outcome:** I understood what my backend tests protect and why the in-memory database makes them easy to run anywhere. ([screenshots](code0-evidence/codezero-q5-tests-1.png), [part 2](code0-evidence/codezero-q5-tests-2.png))
 
 ## Known Limitations
 
